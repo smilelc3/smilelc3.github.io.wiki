@@ -93,7 +93,9 @@ function Deploy () {
     Copy-Item -Path ($srcPostPath + "\*") -Destination $destPostPath
 
     # ssh key
+    # ssh-keygen.exe -t rsa -C "smile@liuchang.men" -f C:\Users\l30014168\Desktop\blogProject\id_rsa
     # https://blog.csdn.net/SCHOLAR_II/article/details/72191042
+
 
 
     # start deploy blog
