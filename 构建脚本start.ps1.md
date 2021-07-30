@@ -52,7 +52,7 @@ Set-Location $root
 function Init () {
     $tabaoDist = "https://registry.npm.taobao.org"
     $huaweiInDist = "http://npm.inhuawei.com"
-    $Dist = $huaweiInDist
+    $Dist = $tabaoDist
     npm config set registry $Dist --global
     
     npm uninstall --global hexo
@@ -92,6 +92,10 @@ function Deploy () {
     Remove-Item -Path ($destPostPath + "\*") -Recurse -Force
     Copy-Item -Path ($srcPostPath + "\*") -Destination $destPostPath
 
+    # ssh key
+    # https://blog.csdn.net/SCHOLAR_II/article/details/72191042
+
+
     # start deploy blog
     hexo clean
     hexo deploy --generate
@@ -100,7 +104,7 @@ function Deploy () {
 }
 
 
-$type =  Read-Host "input Number: init blog project[1] | deploy[2] | default[2]"
+$type =  Read-Host "input Number(default[2]): init blog project[1] | deploy[2]"
 
 if ($type -eq "1") {
     Init
